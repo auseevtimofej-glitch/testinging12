@@ -1,0 +1,29 @@
+name: Build UEFI for Galaxy A51
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+        continue-on-error: true
+      - name: Init submodules
+        run: git submodule update --init --recursive || true
+      - name: Setup Environment
+        run: |
+          chmod +x setup_env.sh build_uefi.sh configs/a51.sh
+          ./setup_env.sh -p apt
+      - name: Build UEFI for A51
+        run: ./build_uefi.sh -d a51
+      - name: Upload Boot Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mu-a51-UEFI
+          path: |
+            Mu-a51.img
+            Mu-a51.tar
