@@ -11,10 +11,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: false
-      - name: Redirect dead subhook repo
-        run: git config --global url."https://github.com".insteadOf "https://github.com/Zeex/subhook.git"
       - name: Init submodules safely
-        run: git submodule update --init --recursive
+        run: |
+          git submodule update --init Common/Mu Common/Mu_OEM_Sample Common/Mu_Tiano_Plus Features/DFCI Mu_Basecore Silicon/Arm/Mu_Tiano
+          git -C Mu_Basecore submodule update --init BaseTools/Source/C/BrotliCompress/brotli CryptoPkg/Library/OpensslLib/openssl MdeModulePkg/Library/BrotliCustomDecompressLib/brotli MdeModulePkg/Universal/RegularExpressionDxe/oniguruma UnitTestFrameworkPkg/Library/CmockaLib/cmocka UnitTestFrameworkPkg/Library/GoogleTestLib/googletest
+          git -C Silicon/Arm/Mu_Tiano submodule update --init --recursive
+          mkdir -p Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook
+          git -C Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook init
+          git -C Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook commit --allow-empty -m stub
       - name: Setup Environment
         run: |
           chmod +x setup_env.sh build_uefi.sh configs/a51.sh
