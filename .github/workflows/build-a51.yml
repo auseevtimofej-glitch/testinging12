@@ -18,7 +18,7 @@ jobs:
           git -C Silicon/Arm/Mu_Tiano submodule update --init --recursive
           mkdir -p Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook
           git -C Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook init
-          git -C Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook commit --allow-empty -m stub
+          git -C Mu_Basecore/UnitTestFrameworkPkg/Library/SubhookLib/subhook -c user.name=a -c user.email=a@b commit --allow-empty -m stub
       - name: Setup Environment
         run: |
           chmod +x setup_env.sh build_uefi.sh configs/a51.sh
