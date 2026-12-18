@@ -24,7 +24,7 @@ jobs:
           chmod +x setup_env.sh build_uefi.sh configs/a51.sh
           ./setup_env.sh -p apt
       - name: Build UEFI for A51
-        run: ./build_uefi.sh -d a51
+        run: ./build_uefi.sh -d a51 -m 8
       - name: Upload Boot Image
         uses: actions/upload-artifact@v4
         with:

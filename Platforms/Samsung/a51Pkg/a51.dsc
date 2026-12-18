@@ -40,7 +40,9 @@
   !if $(RAM_SIZE) == 4
   gArmTokenSpaceGuid.PcdSystemMemorySize|0x100000000        # 4GB Size
   !elseif $(RAM_SIZE) == 6
-  gArmTokenSpaceGuid.PcdSystemMemorySize|0x180000000        # 6GB Size
+  gArmTokenSpaceGuid.PcdSystemMemorySize|0x180000000 # 6GB
+!elseif $(RAM_SIZE) == 8
+  gArmTokenSpaceGuid.PcdSystemMemorySize|0x200000000 # 8GB
   !else
   !error "Invaild RAM Size! Use 4 or 6."
   !endif
